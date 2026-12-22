@@ -1,208 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Personal Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P. Jaswitha — Personal Website</title>
+<style>
+  /* ===== Experiment 4: Making the Personal Website Responsive ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: #f7f7fa; color: #1c1c22; line-height: 1.6; overflow-x: hidden; }
+  img { max-width: 100%; height: auto; display: block; }
+  .container { width: 90%; max-width: 1100px; margin: 0 auto; }
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-        }
+  /* ---------- Header and navigation: Flexbox ---------- */
+  header { background: #141419; color: #fff; position: sticky; top: 0; z-index: 10; }
+  .navbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+  .logo .mark { width: 36px; height: 36px; border-radius: 10px; background: #ec5f9e;
+    display: flex; align-items: center; justify-content: center; }
+  .nav-links { display: flex; gap: 26px; list-style: none; }
+  .nav-links a { color: #d7d7e2; text-decoration: none; font-size: 15px; }
+  .nav-links a:hover { color: #fff; }
+  /* Hamburger menu button (shown only on mobile, pure CSS) */
+  #menu-toggle { display: none; }
+  .menu-button { display: none; cursor: pointer; font-size: 15px; font-weight: 600;
+    border: 1px solid #444452; padding: 8px 16px; border-radius: 999px; }
 
-        body{
-            font-family:Arial, sans-serif;
-            background:#f4f4f4;
-            color:#333;
-        }
+  /* ---------- Hero section: Flexbox ---------- */
+  .hero { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 70px 0; }
+  .hero-text { flex: 1; min-width: 0; }
+  .hero-text .hello { color: #ec5f9e; font-weight: 700; letter-spacing: 1px; font-size: 14px; }
+  .hero-text h1 { font-size: 46px; line-height: 1.15; margin: 10px 0; }
+  .hero-text h2 { font-size: 22px; color: #55556a; font-weight: 600; margin-bottom: 14px; }
+  .hero-text p { color: #55556a; max-width: 520px; }
+  .buttons { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+  .btn { text-decoration: none; padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: #ec5f9e; color: #fff; }
+  .btn.outline { border: 2px solid #141419; color: #141419; }
+  .hero-photo { flex-shrink: 0; width: 300px; height: 300px; border-radius: 50%;
+    background: linear-gradient(145deg, #26262f, #141419); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    border: 8px solid #fde7f1; text-align: center; padding: 20px; }
+  .hero-photo .initial { font-size: 84px; font-weight: 700; line-height: 1; }
+  .hero-photo .role { color: #f48ab8; font-weight: 600; font-size: 14px; }
 
-        header{
-            background:#2c3e50;
-            color:white;
-            text-align:center;
-            padding:20px;
-        }
+  /* ---------- Sections ---------- */
+  section { padding: 56px 0; }
+  section.alt { background: #fff; }
+  .section-title { font-size: 30px; text-align: center; margin-bottom: 8px; }
+  .section-sub { text-align: center; color: #77778a; margin-bottom: 36px; }
 
-        nav ul{
-            list-style:none;
-            display:flex;
-            justify-content:center;
-            margin-top:15px;
-        }
+  /* About: Flexbox with sidebar card */
+  .about-layout { display: flex; gap: 28px; align-items: flex-start; }
+  .about-main { flex: 2; min-width: 0; }
+  .about-main p { color: #444452; margin-bottom: 14px; }
+  .about-side { flex: 1; min-width: 0; background: #141419; color: #fff; border-radius: 16px; padding: 24px; }
+  .about-side h3 { margin-bottom: 14px; }
+  .about-side .info { display: flex; justify-content: space-between; gap: 14px;
+    padding: 10px 0; border-bottom: 1px solid #2c2c36; font-size: 14px; }
+  .about-side .info:last-child { border-bottom: none; }
+  .about-side .info span { color: #a8a8b8; }
 
-        nav ul li{
-            margin:0 15px;
-        }
+  /* Skills and projects: CSS Grid */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 2px 10px rgba(20,20,40,.06); }
+  section.alt .card { background: #f7f7fa; box-shadow: none; }
+  .card .label { display: inline-block; font-size: 11px; font-weight: 700; color: #c23a78;
+    background: #fde7f1; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: #55556a; font-size: 14px; }
+  .progress { height: 8px; background: #ececf2; border-radius: 999px; margin-top: 14px; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: #ec5f9e; border-radius: 999px; }
+  .skill-top { display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; }
 
-        nav ul li a{
-            color:white;
-            text-decoration:none;
-            font-weight:bold;
-        }
+  /* ---------- Contact form: Grid, inputs never overflow ---------- */
+  .contact-layout { display: flex; gap: 28px; align-items: flex-start; }
+  .contact-info { flex: 1; min-width: 0; }
+  .contact-info p { color: #55556a; margin-bottom: 16px; }
+  form { flex: 2; min-width: 0; background: #fff; border-radius: 16px; padding: 26px;
+    box-shadow: 0 2px 10px rgba(20,20,40,.06); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 14px; font-weight: 600; }
+  input, textarea { width: 100%; max-width: 100%; padding: 12px 14px; font-size: 15px;
+    border: 1px solid #dddde8; border-radius: 10px; font-family: inherit; }
+  textarea { resize: vertical; min-height: 120px; }
+  input:focus, textarea:focus { outline: 2px solid #f48ab8; border-color: transparent; }
+  .submit { margin-top: 18px; background: #ec5f9e; color: #fff; border: none; cursor: pointer;
+    padding: 13px 34px; border-radius: 999px; font-size: 15px; font-weight: 600; }
 
-        .container{
-            display:flex;
-            gap:20px;
-            padding:20px;
-        }
+  footer { background: #141419; color: #a8a8b8; text-align: center; padding: 26px 16px; font-size: 14px; }
+  footer strong { color: #fff; }
 
-        .content{
-            flex:3;
-            background:white;
-            padding:20px;
-            border-radius:8px;
-        }
+  /* ================= RESPONSIVE: TABLET (1024px and below) ================= */
+  @media (max-width: 1024px) {
+    .hero { gap: 28px; padding: 52px 0; }
+    .hero-text h1 { font-size: 38px; }
+    .hero-photo { width: 240px; height: 240px; }
+    .hero-photo .initial { font-size: 64px; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .about-layout, .contact-layout { flex-direction: column; }
+    .about-side, .contact-info, form { width: 100%; }
+  }
 
-        .sidebar{
-            flex:1;
-            background:white;
-            padding:20px;
-            border-radius:8px;
-        }
+  /* ================= RESPONSIVE: MOBILE (768px and below) ================= */
+  @media (max-width: 768px) {
+    /* Navigation becomes a hamburger menu */
+    .menu-button { display: block; }
+    .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0;
+      background: #141419; flex-direction: column; gap: 0; padding: 10px 5%; }
+    .nav-links li { border-top: 1px solid #2c2c36; }
+    .nav-links a { display: block; padding: 14px 4px; }
+    #menu-toggle:checked ~ .nav-links { display: flex; }
 
-        img{
-            width:100%;
-            max-width:250px;
-            display:block;
-            margin:15px auto;
-            border-radius:50%;
-        }
+    .hero { flex-direction: column-reverse; text-align: center; padding: 44px 0; }
+    .hero-text p { margin: 0 auto; }
+    .buttons { justify-content: center; }
+    .hero-text h1 { font-size: 32px; }
+    .hero-text h2 { font-size: 18px; }
+    .hero-photo { width: 200px; height: 200px; }
+    .hero-photo .initial { font-size: 54px; }
 
-        .contact{
-            background:white;
-            margin:20px;
-            padding:20px;
-            border-radius:8px;
-        }
+    section { padding: 42px 0; }
+    .section-title { font-size: 25px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .submit { width: 100%; }
+  }
 
-        input,
-        textarea{
-            width:100%;
-            padding:10px;
-            margin:10px 0;
-            border:1px solid #ccc;
-            border-radius:5px;
-        }
-
-        button{
-            width:100%;
-            padding:10px;
-            background:#2c3e50;
-            color:white;
-            border:none;
-            border-radius:5px;
-            cursor:pointer;
-        }
-
-        button:hover{
-            background:#34495e;
-        }
-
-        /* Tablet */
-        @media (max-width:768px){
-
-            .container{
-                flex-direction:column;
-            }
-
-            nav ul{
-                flex-wrap:wrap;
-            }
-
-            nav ul li{
-                margin:10px;
-            }
-        }
-
-        /* Mobile */
-        @media (max-width:480px){
-
-            nav ul{
-                flex-direction:column;
-                align-items:center;
-            }
-
-            header h1{
-                font-size:24px;
-            }
-
-            .container,
-            .contact{
-                padding:10px;
-                margin:10px;
-            }
-
-            img{
-                max-width:180px;
-            }
-        }
-    </style>
+  /* ================= RESPONSIVE: SMALL MOBILE (480px and below) ================= */
+  @media (max-width: 480px) {
+    .container { width: 92%; }
+    .hero-text h1 { font-size: 27px; }
+    .buttons { flex-direction: column; }
+    .btn { text-align: center; }
+    .about-side .info { flex-direction: column; gap: 2px; }
+    form { padding: 20px 16px; }
+    .card { padding: 20px 16px; }
+  }
+</style>
 </head>
-
 <body>
 
+<!-- Header with responsive navigation menu -->
 <header>
-    <h1>My Personal Website</h1>
-
-    <nav>
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Skills</a></li>
-            <li><a href="#">Projects</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
-    </nav>
+  <div class="container navbar">
+    <div class="logo"><div class="mark">J</div><span>Jass</span></div>
+    <input type="checkbox" id="menu-toggle">
+    <label class="menu-button" for="menu-toggle">Menu</label>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </header>
 
+<!-- Hero / profile section -->
 <div class="container">
-
-    <div class="content">
-        <h2>About Me</h2>
-        <br>
-        <p>Hello! I am a Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning. I enjoy learning web development and creating responsive websites.</p>
-
-        <img src="https://via.placeholder.com/250" alt="Profile Image">
-
-        <h2>Projects</h2>
-        <br>
-        <p>• Personal Portfolio Website</p>
-        <p>• Student Management System</p>
-        <p>• AI Mini Projects</p>
+  <div class="hero" id="home">
+    <div class="hero-text">
+      <div class="hello">HELLO, I AM</div>
+      <h1>P. Jaswitha</h1>
+      <h2>Student Developer</h2>
+      <p>I build simple, useful and beautiful web pages and product ideas.
+         This personal website is fully responsive — it adjusts itself for
+         desktop, tablet and mobile screens.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">View My Projects</a>
+        <a class="btn outline" href="#contact">Contact Me</a>
+      </div>
     </div>
-
-    <div class="sidebar">
-        <h2>Skills</h2>
-        <br>
-
-        <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>Python</li>
-            <li>Java</li>
-        </ul>
+    <div class="hero-photo">
+      <div class="initial">J</div>
+      <div class="role">P. Jaswitha</div>
+      <div>Student Developer</div>
     </div>
-
+  </div>
 </div>
 
-<div class="contact">
-    <h2>Contact Me</h2>
+<!-- About section with sidebar -->
+<section class="alt" id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-sub">A short introduction about myself</p>
+    <div class="about-layout">
+      <div class="about-main">
+        <p>I am Jaswitha, a student interested in web development and creative
+           product design. I enjoy turning ideas into working pages using HTML
+           and CSS, and I am learning how layouts can adapt to every screen size.</p>
+        <p>My recent project is the Smart UPI Payment Sound Box, designed with
+           my team — Yasaswini, Mohitha and Leethisha. It has a both-side
+           display: a customer view in front and a private owner view at the back.</p>
+        <p>Through these lab experiments, I am building my personal website
+           step by step: structure, styling, responsive design and a dashboard.</p>
+      </div>
+      <aside class="about-side">
+        <h3>Quick Info</h3>
+        <div class="info"><span>Name</span><strong>P. Jaswitha</strong></div>
+        <div class="info"><span>Role</span><strong>Student Developer</strong></div>
+        <div class="info"><span>Interests</span><strong>Web Design, Products</strong></div>
+        <div class="info"><span>Current Project</span><strong>UPI Sound Box</strong></div>
+        <div class="info"><span>Location</span><strong>India</strong></div>
+      </aside>
+    </div>
+  </div>
+</section>
 
-    <form>
+<!-- Skills section: CSS Grid -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">My Skills</h2>
+    <p class="section-sub">What I am learning and practising</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="skill-top"><span>HTML</span><span>90%</span></div>
+        <div class="progress"><i style="width:90%"></i></div>
+        <p style="margin-top:12px;">Building the structure of web pages with semantic tags.</p>
+      </div>
+      <div class="card">
+        <div class="skill-top"><span>CSS Flexbox</span><span>85%</span></div>
+        <div class="progress"><i style="width:85%"></i></div>
+        <p style="margin-top:12px;">Arranging menus, headers and rows in flexible layouts.</p>
+      </div>
+      <div class="card">
+        <div class="skill-top"><span>CSS Grid</span><span>80%</span></div>
+        <div class="progress"><i style="width:80%"></i></div>
+        <p style="margin-top:12px;">Organising cards and sections in rows and columns.</p>
+      </div>
+      <div class="card">
+        <div class="skill-top"><span>Responsive Design</span><span>80%</span></div>
+        <div class="progress"><i style="width:80%"></i></div>
+        <p style="margin-top:12px;">Media queries for desktop, tablet and mobile screens.</p>
+      </div>
+      <div class="card">
+        <div class="skill-top"><span>JavaScript</span><span>65%</span></div>
+        <div class="progress"><i style="width:65%"></i></div>
+        <p style="margin-top:12px;">Adding interactivity to web pages.</p>
+      </div>
+      <div class="card">
+        <div class="skill-top"><span>Product Design</span><span>75%</span></div>
+        <div class="progress"><i style="width:75%"></i></div>
+        <p style="margin-top:12px;">Designing simple, premium and useful products.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <input type="text" placeholder="Enter your Name">
+<!-- Projects section: CSS Grid -->
+<section class="alt" id="projects">
+  <div class="container">
+    <h2 class="section-title">My Projects</h2>
+    <p class="section-sub">Some of the work I have done</p>
+    <div class="grid-3">
+      <div class="card">
+        <span class="label">Team Project</span>
+        <h3>Smart UPI Payment Sound Box</h3>
+        <p>A device that announces, displays and records UPI payments, with a
+           both-side display and a built-in printer for daily summaries.</p>
+      </div>
+      <div class="card">
+        <span class="label">Web Project</span>
+        <h3>Personal Website</h3>
+        <p>My own responsive website with home, about, skills, projects and
+           contact sections that fit every screen size.</p>
+      </div>
+      <div class="card">
+        <span class="label">Lab Work</span>
+        <h3>Dashboard Page</h3>
+        <p>A dashboard created using Flexbox and CSS Grid, with statistics
+           cards, activity overview, notifications and profile summary.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <input type="email" placeholder="Enter your Email">
+<!-- Contact section with responsive form -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact Me</h2>
+    <p class="section-sub">Send me a message using this form</p>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p>Have a question about my projects or experiments?
+           Fill in the form and send me a message.</p>
+        <p><strong>Name:</strong> P. Jaswitha<br>
+           <strong>Role:</strong> Student Developer<br>
+           <strong>Location:</strong> India</p>
+      </div>
+      <form>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+          <div class="field full">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Enter the subject">
+          </div>
+          <div class="field full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message" required></textarea>
+          </div>
+        </div>
+        <button class="submit" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
 
-        <textarea rows="5" placeholder="Enter your Message"></textarea>
-
-        <button type="submit">Submit</button>
-
-    </form>
-</div>
+<footer>
+  <strong>P. Jaswitha</strong> — Personal Website<br>
+  Experiment 4: Making the Personal Website Responsive
+</footer>
 
 </body>
 </html>
