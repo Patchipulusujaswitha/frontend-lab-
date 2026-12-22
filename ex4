@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Personal Website</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:#f4f4f4;
+            color:#333;
+        }
+
+        header{
+            background:#2c3e50;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            justify-content:center;
+            margin-top:15px;
+        }
+
+        nav ul li{
+            margin:0 15px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .container{
+            display:flex;
+            gap:20px;
+            padding:20px;
+        }
+
+        .content{
+            flex:3;
+            background:white;
+            padding:20px;
+            border-radius:8px;
+        }
+
+        .sidebar{
+            flex:1;
+            background:white;
+            padding:20px;
+            border-radius:8px;
+        }
+
+        img{
+            width:100%;
+            max-width:250px;
+            display:block;
+            margin:15px auto;
+            border-radius:50%;
+        }
+
+        .contact{
+            background:white;
+            margin:20px;
+            padding:20px;
+            border-radius:8px;
+        }
+
+        input,
+        textarea{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#2c3e50;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#34495e;
+        }
+
+        /* Tablet */
+        @media (max-width:768px){
+
+            .container{
+                flex-direction:column;
+            }
+
+            nav ul{
+                flex-wrap:wrap;
+            }
+
+            nav ul li{
+                margin:10px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width:480px){
+
+            nav ul{
+                flex-direction:column;
+                align-items:center;
+            }
+
+            header h1{
+                font-size:24px;
+            }
+
+            .container,
+            .contact{
+                padding:10px;
+                margin:10px;
+            }
+
+            img{
+                max-width:180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Personal Website</h1>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Skills</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="content">
+        <h2>About Me</h2>
+        <br>
+        <p>Hello! I am a Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning. I enjoy learning web development and creating responsive websites.</p>
+
+        <img src="https://via.placeholder.com/250" alt="Profile Image">
+
+        <h2>Projects</h2>
+        <br>
+        <p>• Personal Portfolio Website</p>
+        <p>• Student Management System</p>
+        <p>• AI Mini Projects</p>
+    </div>
+
+    <div class="sidebar">
+        <h2>Skills</h2>
+        <br>
+
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Python</li>
+            <li>Java</li>
+        </ul>
+    </div>
+
+</div>
+
+<div class="contact">
+    <h2>Contact Me</h2>
+
+    <form>
+
+        <input type="text" placeholder="Enter your Name">
+
+        <input type="email" placeholder="Enter your Email">
+
+        <textarea rows="5" placeholder="Enter your Message"></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+</body>
+</html>
