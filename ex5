@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jass — Personal Dashboard</title>
+<style>
+  /* ============ Experiment 5: Dashboard using Flexbox and CSS Grid ============ */
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+  body { background: #f4f4f8; color: #1c1c22; }
+
+  /* ---------- Overall layout: Flexbox (sidebar + main side by side) ---------- */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* ---------- Sidebar: Flexbox column ---------- */
+  .sidebar {
+    width: 240px; flex-shrink: 0;
+    display: flex; flex-direction: column; gap: 8px;
+    background: #141419; color: #fff; padding: 24px 18px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+  .logo .dot { width: 34px; height: 34px; border-radius: 10px; background: #ec5f9e;
+    display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  .nav { display: flex; flex-direction: column; gap: 6px; }
+  .nav a { color: #c9c9d4; text-decoration: none; padding: 11px 14px; border-radius: 10px;
+    display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .nav a:hover, .nav a.active { background: #26262f; color: #fff; }
+  .nav a.active { border-left: 3px solid #ec5f9e; }
+  .sidebar .spacer { flex: 1; }
+  .profile-mini { display: flex; align-items: center; gap: 10px; background: #26262f;
+    padding: 12px; border-radius: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #ec5f9e; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+  .profile-mini small { color: #a8a8b8; display: block; }
+
+  /* ---------- Main area ---------- */
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+  /* Header: Flexbox row, space-between */
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    background: #fff; padding: 18px 28px; border-bottom: 1px solid #e6e6ee; flex-wrap: wrap;
+  }
+  header h1 { font-size: 22px; }
+  header p { color: #77778a; font-size: 14px; margin-top: 2px; }
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+  .search { border: 1px solid #e0e0ea; border-radius: 999px; padding: 9px 16px; font-size: 14px; width: 200px; }
+  .icon-btn { height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    border: 1px solid #e0e0ea; background: #fff;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+  .icon-btn .badge { position: absolute; top: -2px; right: -2px; background: #ec5f9e; color: #fff;
+    font-size: 10px; width: 17px; height: 17px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; }
+
+  .content { padding: 26px 28px; display: flex; flex-direction: column; gap: 22px; }
+
+  /* ---------- Statistics cards: CSS Grid ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(20,20,40,.05); }
+  .stat .label { color: #77778a; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .stat .value { font-size: 30px; font-weight: 700; margin: 8px 0 4px; }
+  .stat .change { font-size: 13px; color: #1da463; font-weight: 600; }
+  .stat .icon { padding: 5px 10px; border-radius: 999px; display: flex; align-items: center;
+    justify-content: center; font-size: 11px; font-weight: 700; color: #55556a; }
+
+  /* ---------- Content sections: CSS Grid (2fr + 1fr) ---------- */
+  .sections { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: start; }
+  .card h2 { font-size: 17px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .card h2 a { font-size: 13px; color: #ec5f9e; text-decoration: none; font-weight: 600; }
+
+  /* Activity chart: Flexbox bars */
+  .chart { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; height: 170px; padding-top: 10px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+  .bar { width: 100%; max-width: 44px; border-radius: 8px 8px 0 0; background: linear-gradient(#f48ab8, #ec5f9e); }
+  .bar-wrap span { font-size: 12px; color: #77778a; }
+
+  /* Projects / notifications: Flexbox rows */
+  .row { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid #f0f0f5; }
+  .row:last-child { border-bottom: none; padding-bottom: 0; }
+  .row .grow { flex: 1; min-width: 0; }
+  .row .title { font-weight: 600; font-size: 15px; }
+  .row .sub { color: #77778a; font-size: 13px; margin-top: 2px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .tag.green { background: #e2f6ec; color: #147a4a; }
+  .tag.pink { background: #fde7f1; color: #c23a78; }
+  .tag.amber { background: #fdf1dc; color: #9a6a14; }
+  .word-icon { font-size: 11px; font-weight: 700; background: #f0f0f5; color: #55556a;
+    padding: 6px 9px; border-radius: 999px; white-space: nowrap; }
+  .progress { height: 8px; background: #f0f0f5; border-radius: 999px; margin-top: 8px; overflow: hidden; }
+  .progress i { display: block; height: 100%; border-radius: 999px; background: #ec5f9e; }
+
+  /* Skills: Grid of 2 */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+  .skill .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+
+  footer { text-align: center; color: #9999aa; font-size: 13px; padding: 6px 0 22px; }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1024px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .sections { grid-template-columns: 1fr; }
+    .sidebar { width: 170px; padding: 24px 14px; }
+    .profile-mini .who { display: none; }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 640px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; align-items: center; padding: 14px 16px; }
+    .logo { margin: 0; }
+    .logo span { display: inline; }
+    .nav { flex-direction: row; overflow-x: auto; flex: 1; }
+    .nav a { white-space: nowrap; }
+    .sidebar .spacer, .profile-mini { display: none; }
+    header { padding: 16px; }
+    .search { width: 140px; }
+    .content { padding: 18px 16px; }
+    .stats { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar with navigation menu (Flexbox column) -->
+  <aside class="sidebar">
+    <div class="logo"><div class="dot">J</div><span>Jass</span></div>
+    <nav class="nav">
+      <a href="#" class="active"><span>Dashboard</span></a>
+      <a href="#"><span>Profile</span></a>
+      <a href="#"><span>Projects</span></a>
+      <a href="#"><span>Experiments</span></a>
+      <a href="#"><span>Notifications</span></a>
+      <a href="#"><span>Settings</span></a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="profile-mini">
+      <div class="avatar">J</div>
+      <div class="who"><strong>Jaswitha</strong><small>Student Developer</small></div>
+    </div>
+  </aside>
+
+  <!-- Main content area -->
+  <div class="main">
+
+    <!-- Header (Flexbox row) -->
+    <header>
+      <div>
+        <h1>Welcome back, Jass</h1>
+        <p>Here is what is happening with your projects today.</p>
+      </div>
+      <div class="header-actions">
+        <input class="search" type="text" placeholder="Search...">
+        <button class="icon-btn" aria-label="Notifications">Alerts<span class="badge">3</span></button>
+        <div class="avatar">J</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- Statistics cards (CSS Grid) -->
+      <section class="stats">
+        <div class="card stat">
+          <div class="label">Total Projects <span class="icon" style="background:#fde7f1">Projects</span></div>
+          <div class="value">12</div><div class="change">Up 2 this month</div>
+        </div>
+        <div class="card stat">
+          <div class="label">Experiments Done <span class="icon" style="background:#e2f6ec">Lab</span></div>
+          <div class="value">5</div><div class="change">Up Experiment 5 today</div>
+        </div>
+        <div class="card stat">
+          <div class="label">Tasks Completed <span class="icon" style="background:#e7ecfd">Tasks</span></div>
+          <div class="value">48</div><div class="change">Up 12 this week</div>
+        </div>
+        <div class="card stat">
+          <div class="label">Profile Views <span class="icon" style="background:#fdf1dc">Views</span></div>
+          <div class="value">1,240</div><div class="change">Up 18% this month</div>
+        </div>
+      </section>
+
+      <!-- Content sections (CSS Grid: main + side column) -->
+      <section class="sections">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+
+          <!-- Activity overview -->
+          <div class="card">
+            <h2>Activity Overview <a href="#">View all</a></h2>
+            <div class="chart">
+              <div class="bar-wrap"><div class="bar" style="height:45%"></div><span>Mon</span></div>
+              <div class="bar-wrap"><div class="bar" style="height:65%"></div><span>Tue</span></div>
+              <div class="bar-wrap"><div class="bar" style="height:40%"></div><span>Wed</span></div>
+              <div class="bar-wrap"><div class="bar" style="height:80%"></div><span>Thu</span></div>
+              <div class="bar-wrap"><div class="bar" style="height:58%"></div><span>Fri</span></div>
+              <div class="bar-wrap"><div class="bar" style="height:95%"></div><span>Sat</span></div>
+              <div class="bar-wrap"><div class="bar" style="height:70%"></div><span>Sun</span></div>
+            </div>
+          </div>
+
+          <!-- Projects -->
+          <div class="card">
+            <h2>My Projects <a href="#">View all</a></h2>
+            <div class="row">
+              <div class="grow">
+                <div class="title">Smart UPI Payment Sound Box</div>
+                <div class="sub">Both-side display prototype · with Yasaswini, Mohitha &amp; Leethisha</div>
+                <div class="progress"><i style="width:85%"></i></div>
+              </div>
+              <span class="tag green">85%</span>
+            </div>
+            <div class="row">
+              <div class="grow">
+                <div class="title">Personal Website</div>
+                <div class="sub">Portfolio pages and dashboard</div>
+                <div class="progress"><i style="width:60%"></i></div>
+              </div>
+              <span class="tag pink">60%</span>
+            </div>
+            <div class="row">
+              <div class="grow">
+                <div class="title">Web Technology Lab</div>
+                <div class="sub">Experiments 1 to 5</div>
+                <div class="progress"><i style="width:100%"></i></div>
+              </div>
+              <span class="tag amber">Done</span>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="card">
+            <h2>Skills</h2>
+            <div class="skills">
+              <div class="skill"><div class="top"><span>HTML</span><span>90%</span></div><div class="progress"><i style="width:90%"></i></div></div>
+              <div class="skill"><div class="top"><span>CSS Flexbox</span><span>85%</span></div><div class="progress"><i style="width:85%"></i></div></div>
+              <div class="skill"><div class="top"><span>CSS Grid</span><span>80%</span></div><div class="progress"><i style="width:80%"></i></div></div>
+              <div class="skill"><div class="top"><span>JavaScript</span><span>65%</span></div><div class="progress"><i style="width:65%"></i></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <!-- Profile summary -->
+          <div class="card" style="text-align:center;">
+            <div class="avatar" style="width:72px;height:72px;font-size:28px;margin:0 auto 12px;">J</div>
+            <div class="title" style="font-weight:700;font-size:18px;">P. Jaswitha</div>
+            <div class="sub" style="color:#77778a;font-size:14px;margin:4px 0 14px;">Student Developer · India</div>
+            <div style="display:flex; justify-content:center; gap:26px;">
+              <div><strong>12</strong><div class="sub" style="color:#77778a;font-size:12px;">Projects</div></div>
+              <div><strong>5</strong><div class="sub" style="color:#77778a;font-size:12px;">Experiments</div></div>
+              <div><strong>48</strong><div class="sub" style="color:#77778a;font-size:12px;">Tasks</div></div>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="card">
+            <h2>Notifications <a href="#">Clear</a></h2>
+            <div class="row"><span class="word-icon">New</span><div class="grow"><div class="title">Experiment 5 completed</div><div class="sub">Dashboard using Flexbox &amp; Grid</div></div></div>
+            <div class="row"><span class="word-icon">Info</span><div class="grow"><div class="title">Presentation ready</div><div class="sub">UPI Sound Box prototype &amp; budget</div></div></div>
+            <div class="row"><span class="word-icon">Team</span><div class="grow"><div class="title">Team update</div><div class="sub">Yasaswini, Mohitha &amp; Leethisha</div></div></div>
+          </div>
+
+          <!-- Recent updates -->
+          <div class="card">
+            <h2>Recent Updates</h2>
+            <div class="row"><span class="word-icon">Design</span><div class="grow"><div class="title">Both-side display design</div><div class="sub">Customer view + owner view</div></div><span class="tag pink">New</span></div>
+            <div class="row"><span class="word-icon">Private</span><div class="grow"><div class="title">Private transaction history</div><div class="sub">Owner view only</div></div><span class="tag green">Done</span></div>
+            <div class="row"><span class="word-icon">Budget</span><div class="grow"><div class="title">Budget updated</div><div class="sub">Two screens · total ₹5,350</div></div><span class="tag amber">₹5,350</span></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>Experiment 5 · Dashboard using Flexbox and CSS Grid · Made by Jass</footer>
+    </div>
+  </div>
+</div>
+</body>
+</html>
