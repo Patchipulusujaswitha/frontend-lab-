@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connect With Me</title>
+
+    <style>
+        
+/* =====================================
+   EXPERIMENT 3 - HTML INFORMATION FORM
+===================================== */
+
+
+/* 1. BASIC PAGE SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #222;
+    line-height: 1.6;
+}
+
+
+/* 2. HEADER SECTION */
+
+header {
+    text-align: center;
+    padding: 25px;
+    background-color: white;
+    border-bottom: 2px solid #ccc;
+}
+
+header h1 {
+    margin-bottom: 5px;
+    font-size: 28px;
+}
+
+
+/* 3. NAVIGATION BAR */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 15px;
+    background-color: white;
+    border-bottom: 1px solid #ccc;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+
+/* 4. MAIN SECTION */
+
+main {
+    width: 100%;
+    padding: 25px 15px;
+}
+
+.form-container {
+    max-width: 750px;
+    margin: auto;
+    padding: 25px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+/* 5. FIELDSET SECTIONS */
+
+fieldset {
+    border: 1px solid #999;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 5px 12px;
+}
+
+
+/* 6. LABELS AND INPUTS */
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    resize: vertical;
+}
+
+
+/* 7. RADIO BUTTONS AND CHECKBOXES */
+
+.group-label {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-weight: normal;
+}
+
+.options input {
+    width: auto;
+}
+
+
+/* 8. FORM BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 12px 35px;
+    border: 1px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button[type="submit"] {
+    background-color: #222;
+    color: white;
+}
+
+button[type="reset"] {
+    background-color: white;
+    color: black;
+}
+
+
+/* 9. FOOTER SECTION */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: white;
+    border-top: 2px solid #ccc;
+    margin-top: 20px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+
+/* 10. RESPONSIVE DESIGN */
+
+@media screen and (max-width: 600px) {
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .form-container {
+        padding: 15px;
+    }
+
+    fieldset {
+        padding: 12px;
+    }
+
+    .options {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .buttons {
+        flex-wrap: wrap;
+    }
+
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Get to Know Me</h1>
+        <p>Connect With Me - Personal Information Form</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#personal">Personal Details</a>
+        <a href="#contact">Contact</a>
+        <a href="#interests">Interests</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="form-container">
+
+            <h2>Connect With Me</h2>
+
+            <p class="intro">
+                Please fill out the form below to share
+                your details, interests and thoughts.
+            </p>
+
+            <!-- Information Form -->
+            <form action="#" method="post">
+
+                <!-- 1. Personal Details -->
+                <fieldset id="personal">
+
+                    <legend>1. Personal Details</legend>
+
+                    <label for="fullname">Full Name:</label>
+                    <input type="text" id="fullname"
+                           name="fullname"
+                           placeholder="Enter your full name"
+                           required>
+
+                    <label for="dob">Date of Birth:</label>
+                    <input type="date" id="dob"
+                           name="dob" required>
+
+                    <p class="group-label">Gender:</p>
+
+                    <div class="options">
+                        <label>
+                            <input type="radio"
+                                   name="gender"
+                                   value="Male" required>
+                            Male
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="gender"
+                                   value="Female">
+                            Female
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="gender"
+                                   value="Other">
+                            Other
+                        </label>
+                    </div>
+
+                </fieldset>
+
+
+                <!-- 2. Contact Information -->
+                <fieldset id="contact">
+
+                    <legend>2. Contact Information</legend>
+
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone"
+                           name="phone"
+                           placeholder="Enter your phone number">
+
+                    <label for="city">City:</label>
+                    <input type="text" id="city"
+                           name="city"
+                           placeholder="Enter your city">
+
+                </fieldset>
+
+
+                <!-- 3. Academic Details -->
+                <fieldset>
+
+                    <legend>3. Professional / Academic Details</legend>
+
+                    <label for="institution">
+                        Institution / Organization:
+                    </label>
+
+                    <input type="text" id="institution"
+                           name="institution"
+                           placeholder="Enter institution name">
+
+                    <label for="designation">
+                        Designation:
+                    </label>
+
+                    <input type="text" id="designation"
+                           name="designation"
+                           placeholder="Student / Employee">
+
+                    <label for="study">Area of Study:</label>
+
+                    <select id="study" name="study">
+                        <option value="">Select your area</option>
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Business Management</option>
+                        <option>Engineering</option>
+                        <option>Other</option>
+                    </select>
+
+                </fieldset>
+
+
+                <!-- 4. Interests -->
+                <fieldset id="interests">
+
+                    <legend>4. Interests and Skills</legend>
+
+                    <p class="group-label">
+                        Select your areas of interest:
+                    </p>
+
+                    <div class="options">
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Technology">
+                            Technology
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Sports">
+                            Sports
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Music">
+                            Music
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Photography">
+                            Photography
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Travel">
+                            Travelling
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interests"
+                                   value="Reading">
+                            Reading
+                        </label>
+
+                    </div>
+
+                    <label for="skills">Your Skills:</label>
+
+                    <textarea id="skills" name="skills"
+                              rows="3"
+                              placeholder="Enter your skills"></textarea>
+
+                </fieldset>
+
+
+                <!-- 5. Purpose of Contact -->
+                <fieldset>
+
+                    <legend>5. Purpose of Contact</legend>
+
+                    <label for="purpose">
+                        Why would you like to connect?
+                    </label>
+
+                    <select id="purpose" name="purpose" required>
+
+                        <option value="">Select a purpose</option>
+                        <option>Collaboration</option>
+                        <option>Project Discussion</option>
+                        <option>Networking</option>
+                        <option>General Enquiry</option>
+
+                    </select>
+
+                </fieldset>
+
+
+                <!-- 6. Additional Information -->
+                <fieldset>
+
+                    <legend>6. Additional Information</legend>
+
+                    <label for="message">
+                        Message or Introduction:
+                    </label>
+
+                    <textarea id="message"
+                              name="message"
+                              rows="5"
+                              placeholder="Write something about yourself..."></textarea>
+
+                </fieldset>
+
+
+                <!-- Form Buttons -->
+                <div class="buttons">
+
+                    <button type="submit">
+                        Submit
+                    </button>
+
+                    <button type="reset">
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright © 2026 My Personal Website</p>
+        <p>Designed using HTML5 and CSS3</p>
+    </footer>
+
+</body>
+</html>
