@@ -19,6 +19,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -138,6 +139,79 @@
         <h3>Dashboard Page</h3>
         <p>A dashboard created using Flexbox and CSS Grid, with statistics
            cards, activity overview, notifications and profile summary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Dashboard section: Flexbox and CSS Grid -->
+<section id="dashboard">
+  <div class="container">
+    <h2 class="section-title">My Dashboard</h2>
+    <p class="section-sub">Statistics, activity, projects and notifications</p>
+
+    <div class="dash-actions">
+      <input class="dash-search" id="dashSearch" type="text" placeholder="Search projects...">
+      <button class="dash-btn" id="alertsBtn" type="button">Alerts <span class="badge" id="alertBadge">3</span></button>
+    </div>
+
+    <!-- Statistics cards: CSS Grid -->
+    <div class="stats">
+      <div class="card stat"><div class="label">Total Projects</div><div class="value">12</div><div class="change">Up 2 this month</div></div>
+      <div class="card stat"><div class="label">Experiments Done</div><div class="value">6</div><div class="change">Experiment 6 completed</div></div>
+      <div class="card stat"><div class="label">Tasks Completed</div><div class="value">48</div><div class="change">Up 12 this week</div></div>
+      <div class="card stat"><div class="label">Profile Views</div><div class="value">1,240</div><div class="change">Up 18% this month</div></div>
+    </div>
+
+    <!-- Content sections: CSS Grid -->
+    <div class="dash-sections">
+      <div class="dash-col">
+        <div class="card" id="activity">
+          <h3 class="dash-title">Activity Overview</h3>
+          <div class="chart">
+            <div class="bar-wrap"><div class="bar" style="height:45%"></div><span>Mon</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:65%"></div><span>Tue</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:40%"></div><span>Wed</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:80%"></div><span>Thu</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:58%"></div><span>Fri</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:95%"></div><span>Sat</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:70%"></div><span>Sun</span></div>
+          </div>
+        </div>
+
+        <div class="card" id="dashProjects">
+          <h3 class="dash-title">My Projects</h3>
+          <div class="dash-row"><div class="grow"><strong>Smart UPI Payment Sound Box</strong><div class="sub">Both-side display prototype</div><div class="progress"><i style="width:85%"></i></div></div><span class="tag green">85%</span></div>
+          <div class="dash-row"><div class="grow"><strong>Personal Website</strong><div class="sub">Responsive website with form validation</div><div class="progress"><i style="width:90%"></i></div></div><span class="tag pink">90%</span></div>
+          <div class="dash-row"><div class="grow"><strong>Web Technology Lab</strong><div class="sub">Experiments 1 to 6</div><div class="progress"><i style="width:100%"></i></div></div><span class="tag amber">Done</span></div>
+        </div>
+      </div>
+
+      <div class="dash-col">
+        <div class="card" style="text-align:center;">
+          <div class="dash-avatar">J</div>
+          <strong>P. Jaswitha</strong>
+          <div class="sub">Student Developer - India</div>
+          <div class="dash-counts">
+            <div><strong>12</strong><div class="sub">Projects</div></div>
+            <div><strong>6</strong><div class="sub">Experiments</div></div>
+            <div><strong>48</strong><div class="sub">Tasks</div></div>
+          </div>
+        </div>
+
+        <div class="card" id="notifications">
+          <h3 class="dash-title">Notifications <a href="#" id="clearBtn">Clear</a></h3>
+          <div class="dash-row"><span class="word-icon">New</span><div class="grow"><strong>Experiment 6 completed</strong><div class="sub">Form validation using JavaScript</div></div></div>
+          <div class="dash-row"><span class="word-icon">Info</span><div class="grow"><strong>Presentation ready</strong><div class="sub">UPI Sound Box prototype and budget</div></div></div>
+          <div class="dash-row"><span class="word-icon">Team</span><div class="grow"><strong>Team update</strong><div class="sub">Yasaswini, Mohitha and Leethisha</div></div></div>
+        </div>
+
+        <div class="card">
+          <h3 class="dash-title">Recent Updates</h3>
+          <div class="dash-row"><span class="word-icon">Design</span><div class="grow"><strong>Both-side display design</strong><div class="sub">Customer view + owner view</div></div><span class="tag pink">New</span></div>
+          <div class="dash-row"><span class="word-icon">Budget</span><div class="grow"><strong>Budget updated</strong><div class="sub">Two screens, total Rs. 5,350</div></div><span class="tag amber">Done</span></div>
+        </div>
       </div>
     </div>
   </div>
