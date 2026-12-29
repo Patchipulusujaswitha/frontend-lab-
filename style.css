@@ -1,136 +1,171 @@
-// DOM manipulation: get the form and fields by their id
-  var form = document.getElementById("contactForm");
+/* ===== Experiment 6: Client-Side Form Validation Using JavaScript ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: #f7f7fa; color: #1c1c22; line-height: 1.6; overflow-x: hidden; }
+  img { max-width: 100%; height: auto; display: block; }
+  .container { width: 90%; max-width: 1100px; margin: 0 auto; }
 
-  // Show an error message below a field and mark it invalid
-  function showError(input, errorId, message) {
-    input.classList.add("invalid");
-    input.classList.remove("valid");
-    var error = document.getElementById(errorId);
-    error.textContent = message;
-    error.style.display = "block";
-    return false;
+  /* ---------- Header and navigation: Flexbox ---------- */
+  header { background: #141419; color: #fff; position: sticky; top: 0; z-index: 10; }
+  .navbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+  .logo .mark { width: 36px; height: 36px; border-radius: 10px; background: #ec5f9e;
+    display: flex; align-items: center; justify-content: center; }
+  .nav-links { display: flex; gap: 26px; list-style: none; }
+  .nav-links a { color: #d7d7e2; text-decoration: none; font-size: 15px; }
+  .nav-links a:hover { color: #fff; }
+  /* Hamburger menu button (shown only on mobile, pure CSS) */
+  #menu-toggle { display: none; }
+  .menu-button { display: none; cursor: pointer; font-size: 15px; font-weight: 600;
+    border: 1px solid #444452; padding: 8px 16px; border-radius: 999px; }
+
+  /* ---------- Hero section: Flexbox ---------- */
+  .hero { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 70px 0; }
+  .hero-text { flex: 1; min-width: 0; }
+  .hero-text .hello { color: #ec5f9e; font-weight: 700; letter-spacing: 1px; font-size: 14px; }
+  .hero-text h1 { font-size: 46px; line-height: 1.15; margin: 10px 0; }
+  .hero-text h2 { font-size: 22px; color: #55556a; font-weight: 600; margin-bottom: 14px; }
+  .hero-text p { color: #55556a; max-width: 520px; }
+  .buttons { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+  .btn { text-decoration: none; padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: #ec5f9e; color: #fff; }
+  .btn.outline { border: 2px solid #141419; color: #141419; }
+  .hero-photo { flex-shrink: 0; width: 300px; height: 300px; border-radius: 50%;
+    background: linear-gradient(145deg, #26262f, #141419); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    border: 8px solid #fde7f1; text-align: center; padding: 20px; }
+  .hero-photo .initial { font-size: 84px; font-weight: 700; line-height: 1; }
+  .hero-photo .role { color: #f48ab8; font-weight: 600; font-size: 14px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 56px 0; }
+  section.alt { background: #fff; }
+  .section-title { font-size: 30px; text-align: center; margin-bottom: 8px; }
+  .section-sub { text-align: center; color: #77778a; margin-bottom: 36px; }
+
+  /* About: Flexbox with sidebar card */
+  .about-layout { display: flex; gap: 28px; align-items: flex-start; }
+  .about-main { flex: 2; min-width: 0; }
+  .about-main p { color: #444452; margin-bottom: 14px; }
+  .about-side { flex: 1; min-width: 0; background: #141419; color: #fff; border-radius: 16px; padding: 24px; }
+  .about-side h3 { margin-bottom: 14px; }
+  .about-side .info { display: flex; justify-content: space-between; gap: 14px;
+    padding: 10px 0; border-bottom: 1px solid #2c2c36; font-size: 14px; }
+  .about-side .info:last-child { border-bottom: none; }
+  .about-side .info span { color: #a8a8b8; }
+
+  /* Skills and projects: CSS Grid */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 2px 10px rgba(20,20,40,.06); }
+  section.alt .card { background: #f7f7fa; box-shadow: none; }
+  .card .label { display: inline-block; font-size: 11px; font-weight: 700; color: #c23a78;
+    background: #fde7f1; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: #55556a; font-size: 14px; }
+  .progress { height: 8px; background: #ececf2; border-radius: 999px; margin-top: 14px; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: #ec5f9e; border-radius: 999px; }
+  .skill-top { display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; }
+
+  /* ---------- Contact form: Grid, inputs never overflow ---------- */
+  .contact-layout { display: flex; gap: 28px; align-items: flex-start; }
+  .contact-info { flex: 1; min-width: 0; }
+  .contact-info p { color: #55556a; margin-bottom: 16px; }
+  form { flex: 2; min-width: 0; background: #fff; border-radius: 16px; padding: 26px;
+    box-shadow: 0 2px 10px rgba(20,20,40,.06); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 14px; font-weight: 600; }
+  input, textarea { width: 100%; max-width: 100%; padding: 12px 14px; font-size: 15px;
+    border: 1px solid #dddde8; border-radius: 10px; font-family: inherit; }
+  textarea { resize: vertical; min-height: 120px; }
+  input:focus, textarea:focus { outline: 2px solid #f48ab8; border-color: transparent; }
+  .submit { margin-top: 18px; background: #ec5f9e; color: #fff; border: none; cursor: pointer;
+    padding: 13px 34px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+
+  footer { background: #141419; color: #a8a8b8; text-align: center; padding: 26px 16px; font-size: 14px; }
+  footer strong { color: #fff; }
+
+  /* ================= RESPONSIVE: TABLET (1024px and below) ================= */
+  @media (max-width: 1024px) {
+    .hero { gap: 28px; padding: 52px 0; }
+    .hero-text h1 { font-size: 38px; }
+    .hero-photo { width: 240px; height: 240px; }
+    .hero-photo .initial { font-size: 64px; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .about-layout, .contact-layout { flex-direction: column; }
+    .about-side, .contact-info, form { width: 100%; }
   }
 
-  // Clear the error message and mark the field valid
-  function showValid(input, errorId) {
-    input.classList.add("valid");
-    input.classList.remove("invalid");
-    var error = document.getElementById(errorId);
-    error.textContent = "";
-    error.style.display = "none";
-    return true;
+  /* ================= RESPONSIVE: MOBILE (768px and below) ================= */
+  @media (max-width: 768px) {
+    /* Navigation becomes a hamburger menu */
+    .menu-button { display: block; }
+    .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0;
+      background: #141419; flex-direction: column; gap: 0; padding: 10px 5%; }
+    .nav-links li { border-top: 1px solid #2c2c36; }
+    .nav-links a { display: block; padding: 14px 4px; }
+    #menu-toggle:checked ~ .nav-links { display: flex; }
+
+    .hero { flex-direction: column-reverse; text-align: center; padding: 44px 0; }
+    .hero-text p { margin: 0 auto; }
+    .buttons { justify-content: center; }
+    .hero-text h1 { font-size: 32px; }
+    .hero-text h2 { font-size: 18px; }
+    .hero-photo { width: 200px; height: 200px; }
+    .hero-photo .initial { font-size: 54px; }
+
+    section { padding: 42px 0; }
+    .section-title { font-size: 25px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .submit { width: 100%; }
   }
 
-  // 1. Validate mandatory field: name (letters and spaces, minimum 3 characters)
-  function validateName() {
-    var name = document.getElementById("name");
-    var value = name.value.trim();
-    if (value === "") {
-      return showError(name, "nameError", "Name is required.");
-    }
-    if (!/^[A-Za-z ]{3,}$/.test(value)) {
-      return showError(name, "nameError", "Name must contain only letters and at least 3 characters.");
-    }
-    return showValid(name, "nameError");
+  /* ================= RESPONSIVE: SMALL MOBILE (480px and below) ================= */
+  @media (max-width: 480px) {
+    .container { width: 92%; }
+    .hero-text h1 { font-size: 27px; }
+    .buttons { flex-direction: column; }
+    .btn { text-align: center; }
+    .about-side .info { flex-direction: column; gap: 2px; }
+    form { padding: 20px 16px; }
+    .card { padding: 20px 16px; }
   }
+  /* Experiment 6: validation styles */
+  input.invalid, textarea.invalid { border-color: #d93025; }
+  input.valid, textarea.valid { border-color: #1e8e3e; }
+  .error { display: none; color: #d93025; font-size: 13px; }
+  #success { display: none; background: #e6f4ea; color: #137333; border: 1px solid #1e8e3e;
+    border-radius: 10px; padding: 14px; text-align: center; font-weight: 600; margin-top: 18px; }
 
-  // 2. Validate email format using a regular expression
-  function validateEmail() {
-    var email = document.getElementById("email");
-    var value = email.value.trim();
-    if (value === "") {
-      return showError(email, "emailError", "Email is required.");
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-      return showError(email, "emailError", "Enter a valid email address, for example name@example.com.");
-    }
-    return showValid(email, "emailError");
-  }
-
-  // 3. Validate phone number: exactly 10 digits
-  function validatePhone() {
-    var phone = document.getElementById("phone");
-    var value = phone.value.trim();
-    if (value === "") {
-      return showError(phone, "phoneError", "Phone number is required.");
-    }
-    if (!/^[0-9]{10}$/.test(value)) {
-      return showError(phone, "phoneError", "Phone number must contain exactly 10 digits.");
-    }
-    return showValid(phone, "phoneError");
-  }
-
-  // 4. Validate password length and complexity
-  function validatePassword() {
-    var password = document.getElementById("password");
-    var value = password.value;
-    if (value === "") {
-      return showError(password, "passwordError", "Password is required.");
-    }
-    if (value.length < 8) {
-      return showError(password, "passwordError", "Password must be at least 8 characters long.");
-    }
-    if (!/[A-Z]/.test(value) || !/[a-z]/.test(value) || !/[0-9]/.test(value)) {
-      return showError(password, "passwordError", "Password must contain an uppercase letter, a lowercase letter and a number.");
-    }
-    return showValid(password, "passwordError");
-  }
-
-  // 5. Validate that confirm password matches password
-  function validateConfirmPassword() {
-    var confirm = document.getElementById("confirmPassword");
-    var password = document.getElementById("password");
-    if (confirm.value === "") {
-      return showError(confirm, "confirmError", "Please confirm your password.");
-    }
-    if (confirm.value !== password.value) {
-      return showError(confirm, "confirmError", "Passwords do not match.");
-    }
-    return showValid(confirm, "confirmError");
-  }
-
-  // 6. Validate mandatory field: message (minimum 10 characters)
-  function validateMessage() {
-    var message = document.getElementById("message");
-    var value = message.value.trim();
-    if (value === "") {
-      return showError(message, "messageError", "Message is required.");
-    }
-    if (value.length < 10) {
-      return showError(message, "messageError", "Message must contain at least 10 characters.");
-    }
-    return showValid(message, "messageError");
-  }
-
-  // Event handling: validate each field as the user types (input event)
-  document.getElementById("name").addEventListener("input", validateName);
-  document.getElementById("email").addEventListener("input", validateEmail);
-  document.getElementById("phone").addEventListener("input", validatePhone);
-  document.getElementById("password").addEventListener("input", validatePassword);
-  document.getElementById("confirmPassword").addEventListener("input", validateConfirmPassword);
-  document.getElementById("message").addEventListener("input", validateMessage);
-
-  // Event handling: validate all fields on submit, without reloading the page
-  form.addEventListener("submit", function (event) {
-    event.preventDefault(); // Stop the form from reloading the webpage
-
-    var isNameValid = validateName();
-    var isEmailValid = validateEmail();
-    var isPhoneValid = validatePhone();
-    var isPasswordValid = validatePassword();
-    var isConfirmValid = validateConfirmPassword();
-    var isMessageValid = validateMessage();
-
-    var success = document.getElementById("success");
-
-    // Display success message only when all validations pass
-    if (isNameValid && isEmailValid && isPhoneValid &&
-        isPasswordValid && isConfirmValid && isMessageValid) {
-      var name = document.getElementById("name").value.trim();
-      success.textContent = "Success! Thank you, " + name + ". Your message has been submitted successfully.";
-      success.style.display = "block";
-      form.reset(); // Clear all fields after successful submission
-    } else {
-      success.style.display = "none";
-    }
-  });
+/* Dashboard section */
+.dash-actions { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.dash-search { width: 220px; border-radius: 999px; }
+.dash-btn { padding: 11px 20px; border-radius: 999px; border: 1px solid #dddde8; background: #fff; font-weight: 600; cursor: pointer; position: relative; }
+.dash-btn .badge { background: #ec5f9e; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 999px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 18px; }
+.stat .label { color: #77778a; font-size: 13px; }
+.stat .value { font-size: 30px; font-weight: 700; margin: 8px 0 4px; }
+.stat .change { font-size: 13px; color: #1da463; font-weight: 600; }
+.dash-sections { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: start; }
+.dash-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.dash-title { font-size: 17px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+.dash-title a { font-size: 13px; color: #ec5f9e; text-decoration: none; }
+.chart { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; height: 170px; }
+.bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+.bar { width: 100%; max-width: 44px; border-radius: 8px 8px 0 0; background: linear-gradient(#f48ab8, #ec5f9e); }
+.bar-wrap span { font-size: 12px; color: #77778a; }
+.dash-row { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid #f0f0f5; }
+.dash-row:last-child { border-bottom: none; padding-bottom: 0; }
+.dash-row .grow { flex: 1; min-width: 0; }
+.dash-row .sub, .sub { color: #77778a; font-size: 13px; }
+.tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.tag.green { background: #e2f6ec; color: #147a4a; }
+.tag.pink { background: #fde7f1; color: #c23a78; }
+.tag.amber { background: #fdf1dc; color: #9a6a14; }
+.word-icon { font-size: 11px; font-weight: 700; background: #f0f0f5; color: #55556a; padding: 6px 9px; border-radius: 999px; }
+.dash-avatar { width: 72px; height: 72px; border-radius: 50%; background: #ec5f9e; color: #fff; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+.dash-counts { display: flex; justify-content: center; gap: 26px; margin-top: 14px; }
+@media (max-width: 1024px) { .stats { grid-template-columns: repeat(2, 1fr); } .dash-sections { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .stats { grid-template-columns: 1fr; } .dash-search { width: 100%; } }
