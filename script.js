@@ -134,3 +134,23 @@
       success.style.display = "none";
     }
   });
+
+// Dashboard: Alerts button goes to Notifications
+document.getElementById("alertsBtn").addEventListener("click", function () {
+  document.getElementById("notifications").scrollIntoView({ behavior: "smooth" });
+});
+
+// Dashboard: Clear button removes notifications and badge
+document.getElementById("clearBtn").addEventListener("click", function (event) {
+  event.preventDefault();
+  document.querySelectorAll("#notifications .dash-row").forEach(function (row) { row.remove(); });
+  document.getElementById("alertBadge").style.display = "none";
+});
+
+// Dashboard: search filters projects while typing
+document.getElementById("dashSearch").addEventListener("input", function () {
+  var text = this.value.toLowerCase();
+  document.querySelectorAll("#dashProjects .dash-row").forEach(function (row) {
+    row.style.display = row.textContent.toLowerCase().includes(text) ? "flex" : "none";
+  });
+});
